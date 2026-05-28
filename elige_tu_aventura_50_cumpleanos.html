@@ -1,0 +1,654 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .aventura-root {
+    min-height: 600px;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* PORTADA */
+  .portada {
+    text-align: center;
+    padding: 1rem 0 2rem;
+  }
+  .portada-book {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    filter: none;
+  }
+  .portada-serie {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 0.5rem;
+  }
+  .portada-num {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+  .portada-titulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+  .portada-subtitulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--color-text-secondary);
+    margin-bottom: 2.5rem;
+  }
+  .portada-dedicatoria {
+    background: var(--color-background-secondary);
+    border-left: 3px solid var(--color-border-primary);
+    border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    margin-bottom: 2.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+  .portada-dedicatoria strong {
+    color: var(--color-text-primary);
+    font-style: normal;
+  }
+  .btn-principal {
+    display: inline-block;
+    padding: 14px 36px;
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.15s;
+  }
+  .btn-principal:hover { opacity: 0.85; }
+
+  /* PREGUNTAS */
+  .pregunta-header {
+    margin-bottom: 2rem;
+  }
+  .pregunta-paso {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 0.75rem;
+  }
+  .pregunta-texto {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+  }
+  .pregunta-intro {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+  .opciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  .opcion-btn {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1rem 1rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opcion-btn:hover {
+    background: var(--color-background-secondary);
+    border-color: var(--color-border-primary);
+  }
+  .opcion-btn.seleccionada {
+    border: 2px solid var(--color-text-primary);
+    background: var(--color-background-secondary);
+  }
+  .opcion-emoji { font-size: 22px; line-height: 1; margin-bottom: 2px; }
+  .opcion-label { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .opcion-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .btn-siguiente {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 13px;
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0.3;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .btn-siguiente.listo {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .btn-siguiente.listo:hover { opacity: 0.85; }
+
+  /* PROGRESO */
+  .progreso-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+  }
+  .progreso-dot {
+    height: 3px;
+    flex: 1;
+    border-radius: 2px;
+    background: var(--color-border-tertiary);
+    transition: background 0.3s;
+  }
+  .progreso-dot.hecho { background: var(--color-text-primary); }
+
+  /* RESULTADO */
+  .resultado-destino {
+    text-align: center;
+    padding-bottom: 1rem;
+  }
+  .resultado-emoji-grande { font-size: 72px; line-height: 1; margin-bottom: 1rem; }
+  .resultado-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 99px;
+    padding: 4px 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+  }
+  .resultado-nombre {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .resultado-tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+  .resultado-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .info-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 0.875rem;
+    text-align: left;
+  }
+  .info-card-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 4px;
+  }
+  .info-card-valor {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .resultado-highlights {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+  .highlights-titulo {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 0.75rem;
+  }
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    line-height: 1.5;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .highlight-item:last-child { border-bottom: none; }
+  .highlight-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-text-tertiary);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .resultado-mensaje {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding-top: 1.25rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-revelar {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    margin-bottom: 10px;
+  }
+  .btn-revelar:hover { opacity: 0.85; }
+  .btn-empezar-de-nuevo {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-lg);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-empezar-de-nuevo:hover { background: var(--color-background-secondary); }
+
+  .sorpresa-nota {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 12px;
+  }
+</style>
+
+<div class="aventura-root">
+
+  <!-- PORTADA -->
+  <div class="screen active" id="s-portada">
+    <div class="portada">
+      <div class="portada-book">📖</div>
+      <div class="portada-serie">Elige tu propia aventura</div>
+      <div class="portada-num">Edición especial · Agosto 2025</div>
+      <div class="portada-titulo">El viaje de tus 50</div>
+      <div class="portada-subtitulo">Una historia protagonizada por ti</div>
+      <div class="portada-dedicatoria">
+        Para ti, que llevas 50 años convirtiendo cada momento en algo especial.<br><br>
+        Este agosto, <strong>tú decides la aventura</strong>. Responde unas pocas preguntas y descubre el destino que te espera. Nada está escrito... hasta que tú lo escribas.
+      </div>
+      <button class="btn-principal" onclick="irA('s-q1')">Comenzar la aventura →</button>
+    </div>
+  </div>
+
+  <!-- PREGUNTA 1 -->
+  <div class="screen" id="s-q1">
+    <div class="progreso-bar">
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot"></div>
+      <div class="progreso-dot"></div>
+      <div class="progreso-dot"></div>
+    </div>
+    <div class="pregunta-header">
+      <div class="pregunta-paso">Pregunta 1 de 4</div>
+      <div class="pregunta-texto">Cuando cierras los ojos y piensas en el viaje perfecto, ¿qué sientes primero?</div>
+      <div class="pregunta-intro">Deja que tu instinto hable.</div>
+    </div>
+    <div class="opciones-grid">
+      <button class="opcion-btn" data-q="1" data-v="fiesta" onclick="elegir(this)">
+        <div class="opcion-emoji">🎉</div>
+        <div class="opcion-label">Energía y diversión</div>
+        <div class="opcion-desc">Música, atardeceres épicos y noches que no se olvidan</div>
+      </button>
+      <button class="opcion-btn" data-q="1" data-v="misterio" onclick="elegir(this)">
+        <div class="opcion-emoji">🏛️</div>
+        <div class="opcion-label">Historia y misterio</div>
+        <div class="opcion-desc">Lugares que guardan siglos de secretos entre sus piedras</div>
+      </button>
+      <button class="opcion-btn" data-q="1" data-v="naturaleza" onclick="elegir(this)">
+        <div class="opcion-emoji">🌿</div>
+        <div class="opcion-label">Naturaleza salvaje</div>
+        <div class="opcion-desc">Paisajes que te dejan sin palabras y sin cobertura</div>
+      </button>
+      <button class="opcion-btn" data-q="1" data-v="lujo" onclick="elegir(this)">
+        <div class="opcion-emoji">✨</div>
+        <div class="opcion-label">Descanso y placer</div>
+        <div class="opcion-desc">Mimo, buena mesa y momentos de pura calma</div>
+      </button>
+    </div>
+    <button class="btn-siguiente" id="btn-q1" onclick="irA('s-q2')">Siguiente →</button>
+  </div>
+
+  <!-- PREGUNTA 2 -->
+  <div class="screen" id="s-q2">
+    <div class="progreso-bar">
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot"></div>
+      <div class="progreso-dot"></div>
+    </div>
+    <div class="pregunta-header">
+      <div class="pregunta-paso">Pregunta 2 de 4</div>
+      <div class="pregunta-texto">¿Qué paisaje te llama más en este momento?</div>
+      <div class="pregunta-intro">Cierra los ojos un segundo antes de elegir.</div>
+    </div>
+    <div class="opciones-grid">
+      <button class="opcion-btn" data-q="2" data-v="volcan" onclick="elegir(this)">
+        <div class="opcion-emoji">🌋</div>
+        <div class="opcion-label">Volcanes y bosques</div>
+        <div class="opcion-desc">Tierra que respira, laurisilva milenaria, acantilados de otro mundo</div>
+      </button>
+      <button class="opcion-btn" data-q="2" data-v="mediterráneo" onclick="elegir(this)">
+        <div class="opcion-emoji">🏝️</div>
+        <div class="opcion-label">Islas mediterráneas</div>
+        <div class="opcion-desc">Aguas turquesas, pinos, calas secretas y piedra caliza</div>
+      </button>
+      <button class="opcion-btn" data-q="2" data-v="acantilado" onclick="elegir(this)">
+        <div class="opcion-emoji">🌊</div>
+        <div class="opcion-label">Costas atlánticas</div>
+        <div class="opcion-desc">Olas que rompen fuerte, faros, flores de colores y lluvia fina</div>
+      </button>
+      <button class="opcion-btn" data-q="2" data-v="calas" onclick="elegir(this)">
+        <div class="opcion-emoji">🪸</div>
+        <div class="opcion-label">Calas cristalinas</div>
+        <div class="opcion-desc">Arena blanca, fondos de posidonia y el sol rebotando en el agua</div>
+      </button>
+    </div>
+    <button class="btn-siguiente" id="btn-q2" onclick="irA('s-q3')">Siguiente →</button>
+  </div>
+
+  <!-- PREGUNTA 3 -->
+  <div class="screen" id="s-q3">
+    <div class="progreso-bar">
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot"></div>
+    </div>
+    <div class="pregunta-header">
+      <div class="pregunta-paso">Pregunta 3 de 4</div>
+      <div class="pregunta-texto">Para tus 50, ¿qué experiencia sería la más memorable?</div>
+      <div class="pregunta-intro">Solo puedes elegir una.</div>
+    </div>
+    <div class="opciones-grid">
+      <button class="opcion-btn" data-q="3" data-v="gastronomia" onclick="elegir(this)">
+        <div class="opcion-emoji">🦞</div>
+        <div class="opcion-label">Una cena inolvidable</div>
+        <div class="opcion-desc">Producto local, vino de la tierra y una mesa con vistas al mar</div>
+      </button>
+      <button class="opcion-btn" data-q="3" data-v="cueva" onclick="elegir(this)">
+        <div class="opcion-emoji">🪨</div>
+        <div class="opcion-label">Descubrir algo secreto</div>
+        <div class="opcion-desc">Cuevas, ruinas, rincones que poca gente conoce</div>
+      </button>
+      <button class="opcion-btn" data-q="3" data-v="barco" onclick="elegir(this)">
+        <div class="opcion-emoji">⛵</div>
+        <div class="opcion-label">Un día en el mar</div>
+        <div class="opcion-desc">Excursión en barco, snorkel, el horizonte como único límite</div>
+      </button>
+      <button class="opcion-btn" data-q="3" data-v="atardecer" onclick="elegir(this)">
+        <div class="opcion-emoji">🌅</div>
+        <div class="opcion-label">Un atardecer mágico</div>
+        <div class="opcion-desc">El momento exacto en que el sol se funde con el mar</div>
+      </button>
+    </div>
+    <button class="btn-siguiente" id="btn-q3" onclick="irA('s-q4')">Siguiente →</button>
+  </div>
+
+  <!-- PREGUNTA 4 -->
+  <div class="screen" id="s-q4">
+    <div class="progreso-bar">
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+      <div class="progreso-dot hecho"></div>
+    </div>
+    <div class="pregunta-header">
+      <div class="pregunta-paso">Pregunta 4 de 4 — la definitiva</div>
+      <div class="pregunta-texto">Si solo pudieras llevarte una cosa de este viaje, ¿qué sería?</div>
+      <div class="pregunta-intro">Confía en lo primero que pienses.</div>
+    </div>
+    <div class="opciones-grid">
+      <button class="opcion-btn" data-q="4" data-v="foto" onclick="elegir(this)">
+        <div class="opcion-emoji">📸</div>
+        <div class="opcion-label">Una foto perfecta</div>
+        <div class="opcion-desc">Ese encuadre que resume todo el viaje en una imagen</div>
+      </button>
+      <button class="opcion-btn" data-q="4" data-v="historia" onclick="elegir(this)">
+        <div class="opcion-emoji">📜</div>
+        <div class="opcion-label">Una historia que contar</div>
+        <div class="opcion-desc">Algo que cuando lo cuentes parezca inventado</div>
+      </button>
+      <button class="opcion-btn" data-q="4" data-v="sabor" onclick="elegir(this)">
+        <div class="opcion-emoji">🍋</div>
+        <div class="opcion-label">Un sabor nuevo</div>
+        <div class="opcion-desc">Algo que no habías probado nunca y que querrás repetir</div>
+      </button>
+      <button class="opcion-btn" data-q="4" data-v="calma" onclick="elegir(this)">
+        <div class="opcion-emoji">🌙</div>
+        <div class="opcion-label">Una sensación de calma</div>
+        <div class="opcion-desc">Ese momento en que el tiempo se detiene y todo está bien</div>
+      </button>
+    </div>
+    <button class="btn-siguiente" id="btn-q4" onclick="calcularYMostrar()">Ver mi destino →</button>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="screen" id="s-resultado">
+    <div class="resultado-destino" id="resultado-contenido"></div>
+  </div>
+
+</div>
+
+<script>
+  const respuestas = {};
+  const destinos = {
+    ibiza: {
+      emoji: '🌙',
+      nombre: 'Ibiza & Formentera',
+      tagline: 'Donde la noche tiene su propia magia y el mar aún guarda playas vírgenes',
+      fechas: '3–8 agosto',
+      vuelo: 'Madrid → Ibiza',
+      highlights: [
+        'Atardecer legendario en Café del Mar, Sant Antoni',
+        'Formentera: las aguas más cristalinas del Mediterráneo',
+        'Dalt Vila, la ciudad amurallada Patrimonio UNESCO',
+        'Ses Salines, reserva natural entre las dos islas',
+        'Cala Comte con vistas a los islotes al caer el sol'
+      ],
+      mensaje: 'Ibiza es mucho más que su fama. Es luz blanca sobre paredes encaladas, pinos hasta la orilla, y la sensación de que cada rincón guarda una fiesta o un secreto. Para una celebración de 50 que lo tenga todo.'
+    },
+    sicilia: {
+      emoji: '🏛️',
+      nombre: 'Sicilia',
+      tagline: 'La isla donde la historia se come, se bebe y se respira',
+      fechas: '3–8 agosto',
+      vuelo: 'Madrid → Palermo / Catania',
+      highlights: [
+        'Valle de los Templos de Agrigento, la Grecia más pura',
+        'Taormina con el Etna de fondo y el mar a los pies',
+        'Mercado de Ballarò en Palermo, un asalto a los sentidos',
+        'Cefalù: catedral normanda y playa a 30 metros',
+        'Granita di mandorla y arancini a cualquier hora del día'
+      ],
+      mensaje: 'Sicilia es una civilización completa dentro de una isla. Griegos, árabes, normandos, barrocos... cada ciudad es un capítulo diferente. Y la comida es, sin discusión, la mejor del Mediterráneo.'
+    },
+    tenerife: {
+      emoji: '🌋',
+      nombre: 'Tenerife auténtica',
+      tagline: 'Más allá del turismo de masas, la isla que te cambia',
+      fechas: '3–8 agosto',
+      vuelo: 'Madrid → Tenerife Norte (TFN)',
+      highlights: [
+        'Teide al amanecer: el tercer volcán más alto del mundo',
+        'Anaga, bosque de laurisilva declarado Reserva de la Biosfera',
+        'Los Gigantes: acantilados de 600 metros cayendo al océano',
+        'Garajonay desde el norte, pueblos blancos sin turistas',
+        'Papas arrugadas con mojo, vino de Tacoronte y gofio'
+      ],
+      mensaje: 'Hay dos Tenerifes. La del turismo de playa y la isla real, profunda, llena de paisajes que no parecen de este planeta. Este viaje va a la segunda, la que se queda dentro.'
+    },
+    madeira: {
+      emoji: '🌺',
+      nombre: 'Madeira',
+      tagline: 'La isla de la eterna primavera que todavía nadie te ha contado bien',
+      fechas: '3–8 agosto',
+      vuelo: 'Madrid → Funchal',
+      highlights: [
+        'Levadas: senderos junto a canales de agua por la laurisilva',
+        'Cabo Girão, uno de los acantilados marítimos más altos del mundo',
+        'Funchal en flor: mercado dos Lavradores y Zona Velha',
+        'Pico do Arieiro entre nubes a 1.818 metros de altura',
+        'Poncha, maracujá y cataplana de marisco frente al atlántico'
+      ],
+      mensaje: 'Madeira es el secreto mejor guardado de Europa. Flores por todas partes, senderismo entre cascadas, acantilados que caen al Atlántico y una ciudad que huele a flor de tropical. Para los que buscan algo que no han visto antes.'
+    },
+    cerdena: {
+      emoji: '🪸',
+      nombre: 'Cerdeña',
+      tagline: 'El agua más azul de Europa, con 3.000 años de historia por descubrir',
+      fechas: '3–8 agosto',
+      vuelo: 'Madrid → Alghero · Vuelta desde Cagliari',
+      highlights: [
+        'Cala Luna: la cala más famosa de Cerdeña, solo en barco',
+        'Grotta del Bue Marino, cueva marina a 17°C de estalactitas',
+        'Su Nuraxi di Barumini, Patrimonio UNESCO del 1500 a.C.',
+        'Porto Cervo y la Costa Esmeralda, el lujo mediterráneo',
+        'Alghero, la ciudad italiana donde aún se habla catalán'
+      ],
+      mensaje: 'Cerdeña tiene el agua más turquesa que hayas visto, ruinas prehistóricas en medio de campos de trigo y una costa norte donde el lujo y la naturaleza conviven sin estridencias. Un circuito completo de norte a sur.'
+    }
+  };
+
+  const pesos = {
+    ibiza:    { fiesta:3, misterio:1, naturaleza:2, lujo:2, volcan:0, mediterráneo:3, acantilado:1, calas:2, gastronomia:2, cueva:1, barco:2, atardecer:3, foto:3, historia:1, sabor:2, calma:1 },
+    sicilia:  { fiesta:1, misterio:3, naturaleza:2, lujo:2, volcan:2, mediterráneo:3, acantilado:1, calas:2, gastronomia:3, cueva:2, barco:1, atardecer:2, foto:2, historia:3, sabor:3, calma:1 },
+    tenerife: { fiesta:1, misterio:2, naturaleza:3, lujo:1, volcan:3, mediterráneo:1, acantilado:3, calas:1, gastronomia:2, cueva:1, barco:1, atardecer:2, foto:3, historia:2, sabor:2, calma:2 },
+    madeira:  { fiesta:0, misterio:2, naturaleza:3, lujo:2, volcan:2, mediterráneo:1, acantilado:3, calas:1, gastronomia:2, cueva:1, barco:1, atardecer:2, foto:3, historia:1, sabor:2, calma:3 },
+    cerdena:  { fiesta:1, misterio:2, naturaleza:2, lujo:3, volcan:0, mediterráneo:3, acantilado:1, calas:3, gastronomia:3, cueva:3, barco:3, atardecer:2, foto:2, historia:2, sabor:3, calma:2 }
+  };
+
+  function irA(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo && window.scrollTo(0,0);
+  }
+
+  function elegir(btn) {
+    const q = btn.dataset.q;
+    const v = btn.dataset.v;
+    document.querySelectorAll(`.opcion-btn[data-q="${q}"]`).forEach(b => b.classList.remove('seleccionada'));
+    btn.classList.add('seleccionada');
+    respuestas[q] = v;
+    const btnSig = document.getElementById('btn-q' + q);
+    if(btnSig) btnSig.classList.add('listo');
+  }
+
+  function calcularYMostrar() {
+    const puntos = { ibiza:0, sicilia:0, tenerife:0, madeira:0, cerdena:0 };
+    Object.values(respuestas).forEach(v => {
+      Object.keys(puntos).forEach(d => {
+        puntos[d] += (pesos[d][v] || 0);
+      });
+    });
+    const ganador = Object.keys(puntos).reduce((a,b) => puntos[a] >= puntos[b] ? a : b);
+    mostrarResultado(ganador);
+    irA('s-resultado');
+  }
+
+  function mostrarResultado(id) {
+    const d = destinos[id];
+    const highlightsHtml = d.highlights.map(h =>
+      `<div class="highlight-item"><div class="highlight-dot"></div><span>${h}</span></div>`
+    ).join('');
+
+    document.getElementById('resultado-contenido').innerHTML = `
+      <div class="resultado-emoji-grande">${d.emoji}</div>
+      <div class="resultado-badge">Tu destino para agosto</div>
+      <div class="resultado-nombre">${d.nombre}</div>
+      <div class="resultado-tagline">${d.tagline}</div>
+      <div class="resultado-info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Fechas</div>
+          <div class="info-card-valor">${d.fechas}</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Vuelo</div>
+          <div class="info-card-valor">${d.vuelo}</div>
+        </div>
+      </div>
+      <div class="resultado-highlights">
+        <div class="highlights-titulo">Lo que te espera</div>
+        ${highlightsHtml}
+      </div>
+      <div class="resultado-mensaje">"${d.mensaje}"</div>
+      <button class="btn-revelar" onclick="window.sendPrompt && sendPrompt('Me ha salido ${d.nombre}. Cuéntame más sobre este destino.')">Cuéntame más sobre ${d.nombre} ↗</button>
+      <button class="btn-empezar-de-nuevo" onclick="reiniciar()">Volver a empezar</button>
+      <div class="sorpresa-nota">El itinerario completo de 6 días ya está preparado. ¡Feliz aventura! 🎂</div>
+    `;
+  }
+
+  function reiniciar() {
+    Object.keys(respuestas).forEach(k => delete respuestas[k]);
+    document.querySelectorAll('.opcion-btn').forEach(b => b.classList.remove('seleccionada'));
+    document.querySelectorAll('.btn-siguiente').forEach(b => b.classList.remove('listo'));
+    irA('s-portada');
+  }
+</script>
